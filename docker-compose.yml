@@ -1,0 +1,21 @@
+services:
+  bot:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - bot_data:/app/data
+
+  test:
+    build: .
+    env_file: .env
+    environment:
+      BOT_TOKEN: "test_token_placeholder"
+      DATABASE_URL: "sqlite+aiosqlite:///:memory:"
+    command: ["python", "-m", "pytest", "tests/", "-v", "--tb=short"]
+    profiles:
+      - test
+
+volumes:
+  bot_data:
+    driver: local
